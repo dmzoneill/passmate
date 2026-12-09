@@ -191,11 +191,11 @@ export class PasswordsTab {
         null,
       );
       if (info.get_file_type() !== Gio.FileType.DIRECTORY) {
-        logDebug(`Not a valid directory: ${dir}`);
+        logDebug("Not a valid directory");
         return;
       }
     } catch {
-      logDebug(`Cannot access directory: ${dir}`);
+      logDebug("Cannot access directory");
       return;
     }
 
@@ -211,10 +211,10 @@ export class PasswordsTab {
       const timeout = this._settings.get_int("clipboard-timeout");
       copyToClipboardWithTimeout(password, timeout);
 
-      logDebug(`Password copied: ${route}`);
+      logDebug("Password copied");
       Main.notify("Passmate", `Password for "${route}" copied to clipboard.`);
     } catch {
-      logDebug(`Failed to get password for ${route}`);
+      logDebug("Failed to get password");
       Main.notify("Passmate", `Failed to copy password for "${route}".`);
     }
 
