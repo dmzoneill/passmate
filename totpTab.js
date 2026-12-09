@@ -57,8 +57,8 @@ export class TotpTab {
 
     try {
       await this._fetchEntries();
-    } catch (e) {
-      logDebug(`TOTP fetch failed: ${e}`);
+    } catch {
+      logDebug("TOTP fetch failed");
       if (!this._active) return;
       this._outerBox.destroy_all_children();
       this._outerBox.add_child(

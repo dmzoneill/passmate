@@ -191,11 +191,11 @@ export class PasswordsTab {
         null,
       );
       if (info.get_file_type() !== Gio.FileType.DIRECTORY) {
-        logDebug(`Not a valid directory: ${path}`);
+        logDebug(`Not a valid directory: ${dir}`);
         return;
       }
     } catch {
-      logDebug(`Cannot access directory: ${path}`);
+      logDebug(`Cannot access directory: ${dir}`);
       return;
     }
 
@@ -213,8 +213,8 @@ export class PasswordsTab {
 
       logDebug(`Password copied: ${route}`);
       Main.notify("Passmate", `Password for "${route}" copied to clipboard.`);
-    } catch (e) {
-      logDebug(`Failed to get password for ${route}: ${e.message}`);
+    } catch {
+      logDebug(`Failed to get password for ${route}`);
       Main.notify("Passmate", `Failed to copy password for "${route}".`);
     }
 
