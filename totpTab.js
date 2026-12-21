@@ -150,8 +150,8 @@ export class TotpTab {
         .then((output) => {
           const code = output.trim().split("\n")[0] || "------";
           entry.current = code;
-          if (this._active && this._codeLabels[index])
-            this._codeLabels[index].set_text(code);
+          const label = this._codeLabels.at(index);
+          if (this._active && label) label.set_text(code);
         })
         .catch(() => {
           entry.current = "------";
