@@ -120,25 +120,22 @@ export function levenshteinDistance(a, b) {
     if (a.length === 0) return b.length;
     if (b.length === 0) return a.length;
 
-    const matrix = [];
-    for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-    for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-
+    // Two rolling rows instead of a full matrix: prev is row i - 1, curr is row i.
+    let prev = Array.from({ length: a.length + 1 }, (_, j) => j);
     for (let i = 1; i <= b.length; i++) {
+        const curr = [i];
         for (let j = 1; j <= a.length; j++) {
-            if (b.charAt(i - 1) === a.charAt(j - 1)) {
-                matrix[i][j] = matrix[i - 1][j - 1];
-            } else {
-                matrix[i][j] = Math.min(
-                    matrix[i - 1][j - 1] + 1,
-                    matrix[i][j - 1] + 1,
-                    matrix[i - 1][j] + 1
-                );
-            }
+            const cost = b.charAt(i - 1) === a.charAt(j - 1) ? 0 : 1;
+            curr.push(Math.min(
+                prev.at(j - 1) + cost,
+                curr.at(-1) + 1,
+                prev.at(j) + 1
+            ));
         }
+        prev = curr;
     }
 
-    return matrix[b.length][a.length];
+    return prev.at(-1);
 }
 
 export function copyToClipboardWithTimeout(text, timeoutSeconds) {
